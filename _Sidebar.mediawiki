@@ -5,7 +5,7 @@
 ** [[JSQL/createTable|createTable]]
 ** [[JSQL/alterTable|alterTable]]
 ** [[JSQL/dropTable|dropTable]]
-* CRUD Functions
+* C.R.U.D. Functions
 ** [[JSQL/insert|insert]]
 ** [[JSQL/select|select]]
 ** [[JSQL/update|update]]
