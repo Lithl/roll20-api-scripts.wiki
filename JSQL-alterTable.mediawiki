@@ -30,14 +30,31 @@ Options for modifying the behavior of the <code>createTable</code> query.
 |}
 
 == Returns ==
+The <code>alterTable</code> function returns an <code>AlterTable</code> object, which is a subclass of <code>cls.QueryBuilder</code>. This object has the following functions you can use to build your query:
+
 === rename(tableName) ===
-=== <nowiki>field(name, typeHandler[, autoincrement[, options]])</nowiki> ===
-Adds a column to the table that will be created.
+Renames the table that will be altered. If this function is called multiple times in the same query, it will throw an error.
 
 {|
 |-
 ! Parameter
-! Expected type
+! Type
+! Optional
+! Remarks
+|-
+| tableName
+| String
+| No
+| Must be non-empty.
+|}
+
+=== <nowiki>field(name, typeHandler[, autoincrement[, options]])</nowiki> ===
+Adds a column to the table that will be altered.
+
+{|
+|-
+! Parameter
+! Type
 ! Optional
 ! Remarks
 |-
@@ -66,12 +83,12 @@ If a table contains any autoincrement columns, the first such column will be use
 |}
 
 === <nowiki>fields(fields[, options])</nowiki> ===
-Adds multiple columns (in an arbitrary order) to the table that will be created.
+Adds multiple columns (in an arbitrary order) to the table that will be altered.
 
 {|
 |-
 ! Parameter
-! Expected type
+! Type
 ! Optional
 ! Remarks
 |-
@@ -84,8 +101,120 @@ None of the fields specified with this function will be autoincrement.
 |}
 
 === drop(name) ===
+Removes a column from the table that will be altered.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| name
+| String
+| No
+| Must be non-empty.
+|}
+
 === renameField(from, to) ===
+Renames a column in the table that will be altered.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| from
+| String
+| No
+| Must be non-empty.
+|-
+| to
+| String
+| No
+| Must be non-empty.
+|}
+
 === <nowiki>incrementField(field[, increment])</nowiki> ===
+Changes the autoincrement status of a field in the table to be altered.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| field
+| String
+| No
+| Must be non-empty.
+|-
+| increment
+| Boolean
+| Yes
+|
+|}
+
 === <nowiki>resetFieldIndex(field[, index[, options]])</nowiki> ===
+Sets the next value of an autoincrement field in the table to be altered. Note that this will not accomplish anything if the field is not an autoincrement field, and [[#executeoptions|execute]] will throw an error if the field is not numeric.
+
+This alteration can potentially cause duplicate row ids, and so it is not recommended for tables which contain records.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| field
+| String
+| No
+| Must be non-empty.
+|-
+| index
+| Number
+| Yes
+| The next number to use in an autoincrement column.
+|-
+| options
+| Object
+| Yes
+| If <code>index</code> is not a number, <code>options.autoincrementStartValue</code> will be used instead. Specifying a value here overrides the value specified in [[#options-optional|alterTable]], which itself overrides <code>cls.DefaultOptions</code>.
+|}
+
 === <nowiki>changeFieldType(field, typeHandler[, options])</nowiki> ===
+Changes the type of a column in the table to alter. If any records in the table have a value other than <code>null</code> for the column being changed, [[#executeoptions|execute]] will throw an error.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| field
+| String
+| No
+| Must be non-empty
+|-
+| typeHandler
+| String or Function
+| No
+| Must be a registered type handler. <code>Number</code> ("number"), <code>String</code> ("string"), <code>Boolean</code> ("boolean"), <code>Object</code> ("object"), and <code>Date</code> ("date") are registered automatically by the JSQL script.
+|-
+| options
+| Object
+| Yes
+| <code>options.typeHandlers</code> (default: <code>[]</code>) should be an array of additional type handlers. You can use this to include custom types without calling <code>cls.registerTypeHandler</code>, but the register function is recommended.
+|}
+
 === <nowiki>execute([options])</nowiki> ===
+Performs the table alteration operation.
+
+<code>options.useTransaction</code> can override the same option in [[#options-optional|alterTable]] and <code>cls.DefaultOptions</code>.
+
+This function will return <code>true</code> in all non-exceptional cases.
