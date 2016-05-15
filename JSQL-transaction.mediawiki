@@ -1,0 +1,26 @@
+ transaction([options])
+
+Creates a transaction to perform multiple JSQL queries in a batch.
+
+== Parameters ==
+=== options ''(optional)'' ===
+''See [[JSQL/options|options]] for additional information.''
+
+The <code>Transaction</code> object does not make use of any options itself, but it will pass the options on to the <code>execute</code> function of each query in the transaction.
+
+== Returns ==
+The <code>transaction</code> function returns a <code>Transaction</code> object, which is a subclass of <code>cls.Cloneable</code>. This object has the following functions you can use:
+
+=== rollback() ===
+Clears the queue of queries to perform in the transaction, and restores the database to what it ought to be barring any interference from queries in the transaction.
+
+=== reset() ===
+Clears the queue of queries to perform in the transaction, and opens the transaction so that it can be used again. (If you call [[JSQL/transaction#commitoptions|commit]], you cannot call it a second time until you call <code>reset</code>.)
+
+=== addAction(action) ===
+Adds an action to the transaction queue. '''This is not necessary for client code use,''' as passing the transaction as the value of <code>options.useTransaction</code> will accomplish this already.
+
+=== <nowiki>commit([options])</nowiki> ===
+Perform each JSQL query in the transaction queue in order. <code>options</code> can override the same options specified in [[JSQL/transaction#options-optional|transaction]] and <code>cls.DefaultOptions</code>. The options will be passed to the <code>execute</code> function of each query in the queue.
+
+This function will return <code>true</code> if all queries in the queue completed successfully. If any query throws an error, the transaction will be rolled back and the function will return <code>false</code>.
