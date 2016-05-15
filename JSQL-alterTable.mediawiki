@@ -78,7 +78,7 @@ Adds multiple columns (in an arbitrary order) to the table that will be created.
 | fields
 | Object
 | Yes
-| The object's keys will be used for field names, and the object's values will be the type handlers. This function simply iterates over all key:value pairs in <code>fields</code> and calls [[#fieldname-typehandler-autoincrement-options|field]].
+| The object's keys will be used for field names, and the object's values will be the type handlers. This function simply iterates over all key:value pairs in <code>fields</code> and calls [[JSQL/alterTable#fieldname-typehandler-autoincrement-options|field]].
 
 None of the fields specified with this function will be autoincrement.
 |}
