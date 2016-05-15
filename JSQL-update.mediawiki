@@ -158,7 +158,7 @@ Creates a condition to limit what records are updated. See [[JSQL/expr|expr]] fo
 === <nowiki>execute([options])</nowiki> ===
 Performs the update operation.
 
-<code>options.useTransaction</code> can override the same option specified in [[JSQL/insert#options-optional|insert]] and <code>cls.DefaultOptions</code>.
+<code>options.useTransaction</code> can override the same option specified in [[JSQL/update#options-optional|update]] and <code>cls.DefaultOptions</code>.
 
 If the number of fields and the number of values specified by various calls to <code>field</code>, <code>value</code>, <code>fields</code>, and <code>values</code> are not the same, this function will throw an error.
 
