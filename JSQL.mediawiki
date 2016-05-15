@@ -1,0 +1,214 @@
+The '''JSQL''' API Script creates an interface to treat Roll20's <code>state</code> object like a SQL database. The specification for this "database" is based on [https://www.sqlite.org/lang.html SQLite], although not ''everything'' from SQLite is implemented, and some features from SQLite are implemented slightly differently.
+
+JSQL creates the following objects in the global scope:
+{|
+! Object
+! Description
+|-
+| bshields.jsql
+| Should only be necessary if another script already defines <code>jsql</code> and <code>$</code>. The meat of the script's consumer-oriented functions are in <code>bshields.jsql.sql</code>, available through those other two objects.
+|-
+| jsql
+| Not created if another variable or function with the same name exists. This is equal to <code>bshields.jsql.sql</code>
+|-
+| $
+| Not create if another variable or function with the same name exists. This is similar to <code>bshields.jsql.sql</code>
+|}
+
+== The jsql Object ==
+=== Functions ===
+==== <nowiki>createTable(tableName[, options])</nowiki> ====
+''See [[JSQL/createTable|createTable]] for more detailed information.''
+
+Creates a new table in the database named <code>tableName</code>. You may include a schema in the name (eg, <code>schema.table</code>); if you do not, the table will be stored in the "default" schema.
+
+<code>execute</code> will return <code>true</code> if the table was created, or <code>false</code> if it was not.
+
+ jsql.createTable('my_table')
+     .field('id', Number, true)
+     .field('name', String)
+     .execute();
+
+==== <nowiki>alterTable(tableName[, options])</nowiki> ====
+''See [[JSQL/alterTable|alterTable]] for more detailed information.''
+
+Allows renaming the table itself, as well as adding, removing, or renaming fields and changing the type of fields. Like <code>createTable</code>, you can specify the schema of the table you want to use.
+
+<code>execute</code> will return <code>true</code>.
+
+ jsql.alterTable('my_table')
+     .rename('example')
+     .field('new_field', Object)
+     .drop('old_field')
+     .renameField('field1', 'field2')
+     .incrementField('id', true)
+     .resetFieldIndex('id', 5)
+     .changeFieldType('join_date', String)
+     .execute();
+
+==== <nowiki>dropTable(tableName[, options])</nowiki> ====
+''See [[JSQL/dropTable|dropTable]] for more detailed information.''
+
+Deletes a table from the database. Like <code>createTable</code>, you can specify the schema of the table you want to use. If the schema has any triggers watching the table, those triggers will be dropped.
+
+<code>execute</code> will return <code>true</code> if the table was dropped, or <code>false</code> if it was not.
+
+ jsql.dropTable('my_table').execute();
+
+==== <nowiki>delete(tableName[, options])</nowiki> ====
+''See [[JSQL/delete|delete]] for more detailed information.''
+
+Deletes one or more records from the table. Like <code>createTable</code>, you can specify the schema of the table you want to use.
+
+<code>execute</code> will return the number of records that were deleted.
+
+ jsql.delete('my_table')
+     .where(expression)
+     .execute();
+
+==== <nowiki>insert(tableName[, options])</nowiki> ====
+''See [[JSQL/insert|insert]] for more detailed information.''
+
+Inserts a record into the table. Like <code>createTable</code>, you can specify the schema of the table you want to use.
+
+<code>execute</code> will return 1.
+
+ jsql.insert('my_table')
+     .fields({
+         name: 'Brian',
+         join_date: Date.now()
+     }).execute();
+
+==== <nowiki>select([options])</nowiki> ====
+''See [[JSQL/select|select]] for more detailed information.''
+
+Selects one or more records from one or more tables. Like <code>createTable</code>, you can specify the schema of the table you want to use with <code>from</code>. Additionally, you can specify a table alias by either adding it after a space in the first parameter to <code>from</code> (eg, <code>schema.table alias</code>), or as a second parameter to <code>from</code>. Table aliases are required in most situations selecting from multiple tables.
+
+<code>execute</code> will return an array of records.
+
+ jsql.select()
+     .from('my_table')
+     .where(expression)
+     .orderBy('name')
+     .execute();
+
+==== <nowiki>update(tableName[, options])</nowiki> ====
+''See [[JSQL/update|update]] for more detailed information.''
+
+Updates one or more records from the table. Like <code>createTable</code>, you can specify the schema of the table you want to use.
+
+<code>execute</code> will return the number of records changed.
+
+ jsql.update('my_table')
+     .fields({
+         name: 'Sarah',
+         join_date: Date.now()
+     }).where(expression)
+     .execute()
+
+==== <nowiki>transaction([options])</nowiki> ====
+''See [[JSQL/transaction|transaction]] for more detailed information.''
+
+Creates a <code>Transaction</code> object which can be used to execute multiple queries in sequence. This does not offer any real performance gains as in an actual SQL database, but it will guarantee that either all queries will execute without error, or none will execute.
+
+<code>commit</code> will return <code>true</code>.
+
+ var transaction = jsql.transaction();
+ jsql.insert('my_table2', { useTransaction: transaction })
+     .sub(jsql.select()
+              .from('my_table1')
+              .where(expression))
+     .execute();
+ jsql.delete('my_table1', { useTransaction: transaction })
+     .where(expression)
+     .execute();
+ transaction.commit();
+
+==== <nowiki>createTrigger(triggerName, tableName[, options])</nowiki> ====
+''See [[JSQL/createTrigger|createTrigger]] for more detailed information.''
+
+Creates a trigger that will fire before, instead of, or after an insert, update, or delete operation of the table. Like <code>createTable</code>, you can specify the schema you want to use with the trigger's name. A trigger can only watch a table in the same schema, so if you create <code>schema_a.my_trigger</code>, it cannot watch <code>schema_b.my_table</code>.
+
+<code>execute</code> will return <code>true</code> if the trigger was created, or <code>false</code> if it was not.
+
+ jsql.createTrigger('my_trigger', 'my_table').beforeDelete().execute();
+
+==== <nowiki>dropTrigger(triggerName[, options])</nowiki> ====
+''See [[JSQL/dropTrigger|dropTrigger]] for more detailed information.''
+
+Deletes a trigger that was created by <code>createTrigger</code>. Like <code>createTable</code>, you can specify the schema you want to use with the trigger's name.
+
+<code>execute</code> will return <code>true</code> if the trigger was dropped, or <code>false</code> if it was not.
+
+ jsql.dropTrigger('my_trigger').execute();
+
+==== <nowiki>expr([expr[, options]])</nowiki> ====
+''See [[JSQL/expr|expr]] for more detailed information.''
+
+Creates an expression that can be used in a number of functions.
+
+ var expression = jsql.expr().equals('name', 'Brian');
+ jsql.delete('my_table')
+     .where(expression)
+     .execute();
+
+==== toJSON() ====
+<code>toJSON</code> is called automatically by Roll20's <code>log</code> function. Normally, it is meant to return a [https://en.wikipedia.org/wiki/JSON JavaScript Object Notation] representation of the object, however in the case of <code>jsql</code> it behaves more like a <code>toString</code> function. There is little need for this, but it does allow <code>log(jsql)</code> to print somewhat useful information to the log.
+
+=== Properties ===
+==== VERSION ====
+Stores the string <code>JSQL Version ${version}</code>, where <code>${version}</code> is the current version number of the script.
+
+==== cls ====
+Stores a reference to the <code>cls</code> object, which contains a number of classes, objects, and functions used internally by the script. The following properties and functions may be of use to client code:
+
+{|
+|-
+! Property or Function
+! Description
+|-
+| DefaultOptions
+| Stores a set of default options. You can change values in this object in order to avoid repeatedly passing the same options to <code>jsql</code> functions. See [[JSQL/options|options]] for more information on query options.
+|-
+| registerTypeHandler(type, handler)
+| <code>type</code> should be a constructor function or string. <code>handler</code> should be a function which accepts a single parameter and returns a value. You can call <code>cls.registerTypeHandler</code> in order to add new recognized types for creating and altering tables. Any values inserted into the table will be passed to the handler function for the type of their column. The types <code>Number</code>, <code>String</code>, <code>Boolean</code>, <code>Object</code>, and <code>Date</code> are already registered. User-registered types will not persist between game sessions, so calls to this function should be made in <code>on('ready', ...)</code>.
+|-
+| uuid()
+| This will generate a UUID string. The database uses this to uniquely identify records if they do not contain an autoincrement column, but unique IDs can be useful for a variety of purposes. This is also useful if you want to have a string column which contains UUIDs, or if you want to use <code>cls.registerTypeHandler</code> to create a UUID type recognized by the database.
+|-
+| evaluate(expr, tables)
+| Evaluates an <code>Expression</code> object. <code>tables</code> must be a function which accepts a parameter in the form of <code>schema.table</code> and returns a table object. However, if no part of the expression references any table columns, you can simply return a dummy table: <code>cls.evaluate(expression, () => { fields: [], rows: [] })</code>
+|-
+| <nowiki>deepCopy(source[, maxDepth])</nowiki>
+| Creates a deep copy of an object. If <code>maxDepth</code> is not specified, it will be 256.
+|-
+| JoinBlock.Type
+| An enumeration of the various types of joins which can be made for a select query. May be passed to the `join` function in lieu of a string. Values and their string equivalents are:
+* Inner: "inner"
+* Left: "left"
+* Right: "right"
+* Full: "full"
+* Cross: "cross"
+|-
+| TriggerEventBlock.When
+| An enumeration for triggers. May be passed to the functions <code>insert</code>, <code>update</code>, and <code>delete</code> in lieu of a string. Values and their string equivalents are:
+* Before: "before"
+* Instead: "instead" or "instead of"
+* After: "after"
+|-
+| TriggerEventBlock.Action
+| An enumeration for triggers. May be passed to the functions <code>before</code>, <code>instead</code>, and <code>after</code> in lieu of a string. Values and their string equivalents are:
+* Insert: "insert"
+* Update: "update"
+* Delete: "delete"
+|}
+
+<code>cls</code> also has a <code>toJSON</code> function which has been written to be used like a <code>toString</code> function, just like <code>jsql.toJSON</code>.
+
+== The $ Function ==
+You can call '''any''' of the functions available to <code>jsql</code> as functions of <code>$</code>, as well as access the <code>VERSION</code> and <code>cls</code> properties. The only difference between <code>jsql</code> and <code>$</code> (other than being two keystrokes shorter) is that you can call <code>$</code> like a function. This is equivalent to <code>jsql.expr</code> or <code>$.expr</code>.
+
+ // these expressions are all equivalent
+ jsql.expr().equals('name', 'Brian');
+ $.expr().equals('name', 'Brian');
+ $().equals('name', 'Brian');
