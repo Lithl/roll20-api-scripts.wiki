@@ -48,7 +48,7 @@ Adds a column to the table that will be created.
 {|
 |-
 ! Parameter
-! Expected type
+! Type
 ! Optional
 ! Remarks
 |-
@@ -82,7 +82,7 @@ Adds multiple columns (in an arbitrary order) to the table that will be created.
 {|
 |-
 ! Parameter
-! Expected type
+! Type
 ! Optional
 ! Remarks
 |-
