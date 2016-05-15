@@ -43,6 +43,8 @@ Options for modifying the behavior of the <code>createTable</code> query.
 == Returns ==
 The <code>createTrigger</code> function returns a <code>CreateTrigger</code> object, which is a subclass of <code>cls.QueryBuilder</code>. This object has the following functions you can use to build your query:
 
+For all functions below, the optional columns parameter only applies for update action triggers.
+
 === <nowiki>after([action[, ...columns]])</nowiki> ===
 Sets the timing of the trigger to <code>cls.TriggerEventBlock.When.After</code> and optionally set the trigger action as well.
 
@@ -177,13 +179,13 @@ Shortcut for calling [[JSQL/createTrigger#afteraction-columns|after]] and [[JSQL
 === insteadOfInsert() ===
 Shortcut for calling [[JSQL/createTrigger#insteadaction-columns|instead]] and [[JSQL/createTrigger#insertwhen|insert]].
 
-=== beforeUpdate() ===
+=== <nowiki>beforeUpdate([...columns])</nowiki> ===
 Shortcut for calling [[JSQL/createTrigger#beforeaction-columns|before]] and [[JSQL/createTrigger#updatewhen|update]].
 
-=== afterUpdate() ===
+=== <nowiki>afterUpdate([...columns])</nowiki> ===
 Shortcut for calling [[JSQL/createTrigger#afteraction-columns|after]] and [[JSQL/createTrigger#updatewhen|update]].
 
-=== insteadOfUpdate() ===
+=== <nowiki>insteadOfUpdate([...columns])</nowiki> ===
 Shortcut for calling [[JSQL/createTrigger#insteadaction-columns|instead]] and [[JSQL/createTrigger#updatewhen|update]].
 
 === function(callback) ===
