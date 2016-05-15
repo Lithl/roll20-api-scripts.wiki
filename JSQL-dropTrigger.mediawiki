@@ -1,0 +1,44 @@
+ dropTrigger(triggerName[, options])
+
+JSQL query used to delete a trigger from the database. A trigger watches a specific table for [[JSQL/insert|insert]] queries, [[JSQL/delete|delete]] queries, or [[JSQL/update|update]] queries (possibly for only specific fields in an update query). When the appropriate query occurs, the trigger will fire one or more callback functions before the query is processed, after the query is processed, or instead of processing the query. "Instead" triggers can alter the normal return value of the query.
+
+== Parameters ==
+=== triggerName ===
+The name of the trigger to drop. <code>dropTrigger</code> will throw an error if <code>triggerName</code> is an empty string or ends with a period.
+
+If the name contains a space, everything after the last space will be ignored.
+
+If the name contains a period, everything before the last period (which is also before the last space) will be used to choose the schema to find the trigger in. If the name does not contain a period, the default schema will be used.
+
+=== options ''(optional)'' ===
+''See [[JSQL/options|options]] for additional information.''
+
+Options for modifying the behavior of the <code>dropTable</code> query.
+{|
+|-
+! Property
+! Default
+! Explanation
+|-
+| dropTriggerIfExists
+| true
+| If the named trigger doesn't exist and this option is <code>false</code>, the query will throw an error.
+|-
+| ifExists
+||
+| Alias for <code>dropTriggerIfExists</code>
+|-
+| useTransaction
+| null
+| If set to a <code>Transaction</code> object, executing the query will add the query to the transaction's queue instead of actually executing it.
+|}
+
+== Returns ==
+The <code>dropTrigger</code> function returns a <code>DropTrigger</code> object, which is a subclass of <code>cls.QueryBuilder</code>. However, there is nothing to the building of a <code>dropTrigger</code> query beyond the trigger name, so only one function is available:
+
+=== <nowiki>execute([options])</nowiki> ===
+Performs the trigger deletion operation.
+
+<code>options.dropTriggerIfExists</code> (alias <code>ifExists</code>) and <code>options.useTransaction</code> can override the same options specified in [[JSQL/dropTrigger#options-optional|dropTrigger]] and <code>cls.DefaultOptions</code>.
+
+This function will return <code>true</code> if the trigger is dropped successfully. If <code>options.dropTriggerIfExists</code> is <code>true</code> and the trigger doesn't exist, this function will return <code>false</code> and take no action. If <code>options.dropTriggerIfExists</code> is <code>false</code> and the trigger doesn't exist, this function will throw an error.
