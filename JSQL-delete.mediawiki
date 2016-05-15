@@ -71,7 +71,7 @@ Add a sort to the result set to be deleted from. This is only useful if [[JSQL/d
 |}
 
 === limit(limit) ===
-Limit the number of results in the result set to be deleted from. A result set of [1, 2, 3, 4, 5] with a limit of 2 will delete [1, 2].
+Limit the number of results in the result set to be deleted from. A result set of <nowiki>[1, 2, 3, 4, 5]</nowiki> with a limit of 2 will delete <nowiki>[1, 2]</nowiki>.
 
 {|
 |-
@@ -87,7 +87,7 @@ Limit the number of results in the result set to be deleted from. A result set o
 |}
 
 === offset(offset) ===
-Skip some of the first results in the result set to be deleted from. A result set of [1, 2, 3, 4, 5] with offset 2 will delete [3, 4, 5].
+Skip some of the first results in the result set to be deleted from. A result set of <nowiki>[1, 2, 3, 4, 5]</nowiki> with offset 2 will delete <nowiki>[3, 4, 5]</nowiki>.
 
 {|
 |-
