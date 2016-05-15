@@ -1,3 +1,4 @@
+# JSQL
 The **JSQL** API Script creates an interface to treat Roll20's `state` object like a SQL database. The specification for this "database" is based on [SQLite](https://www.sqlite.org/lang.html), although not _everything_ from SQLite is implemented, and some features from SQLite are implemented slightly differently.
 
 JSQL creates the following objects in the global scope:
