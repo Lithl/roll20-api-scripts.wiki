@@ -1,0 +1,236 @@
+ expr([expr[, options]])
+
+Builds an expression to use in functions such as [[JSQL/update#whereexpr|where]] and [[JSQL/delete#limitlimit|limit]].
+
+== Parameters ==
+=== expr ===
+If provided, this will be used as the operand to an [[JSQL/expr#identity|Identity]] operation.
+
+=== options ===
+''See [[JSQL/options|options]] for additional information.''
+
+Not used at this time.
+
+== Returns ==
+The <code>expr</code> function returns an <code>Expression</code> object, which is a subclass of <code>cls.BaseBuilder</code>. This object has the following functions you can use to build your expression:
+
+Unless otherwise specified, the last optional parameter named "expr" in the functions below will be replaced with the current expression if it is omitted. For operations where order matters ([[JSQL/expr#minusexpr1-expr2|minus]], [[JSQL/expr#divideexpr1-expr2|divide]], etc.), the current expression will be the left operand, and the provided parameter will be the right operand.
+
+Unless otherwise specified, an operation will result in <code>null</code> if any operand is <code>null</code>.
+
+=== Unary Math Functions ===
+Math functions evaluate their operands as numbers. Unary functions have one operand.
+
+==== <nowiki>identity([expr])</nowiki> ====
+An expression which evaluates to its operand. If <code>expr</code> is not provided, one level of expression evaluation is immediately short-circuited and this expression is returned.
+
+==== <nowiki>negate([expr])</nowiki> ====
+An expression which evaluates to the negative of its numeric operand.
+
+=== Unary Bitwise Functions ===
+Bitwise functions evaluate operands based on their bits (zeroes and ones). Unary functions have one operand.
+==== <nowiki>bitNot([expr])</nowiki> ====
+An expression which evaluates each bit of its numeric operand to its opposite (01011100b becomes 10100011b, for example).
+
+=== Unary Logic Functions ===
+Logic functions are designed to evaluate to <code>true</code> or <code>false</code>. Unary functions have one operand.
+
+==== <nowiki>not([expr])</nowiki> ====
+An expression which evaluates to the opposite of its boolean operand.
+
+=== Binary Math Functions ===
+Math functions evaluate their operands as numbers. Binary functions have two operands.
+
+==== <nowiki>plus(expr1[, expr2])</nowiki> ====
+An expression which evaluates to the sum of its numeric operands.
+
+==== <nowiki>minus(expr1[, expr2])</nowiki> ====
+An expression which evaluates to the difference between its numeric operands.
+
+==== <nowiki>multiply(expr1[, expr2])</nowiki> ====
+An expression which evaluates to the product of its numeric operands.
+
+==== <nowiki>divide(expr1[, expr2])</nowiki> ====
+An expression which evaluates to the quotient of its numeric operands.
+
+==== <nowiki>modulus(expr1[, expr2])</nowiki> ====
+An expression which evaluates to the remainder of its numeric operands.
+
+=== Binary Bitwise Functions ===
+Bitwise functions evaluate operands based on their bits (zeroes and ones). Binary functions have two operands.
+
+==== <nowiki>bitOr(expr1[, expr2])</nowiki> ====
+An expression which evaluates each bit of its numeric operands to the higher of the two (01011100b or 10111011b become 11111111b, for example). If both operands are powers of 2, this is the same result as [[JSQL/expr#plusexpr1-expr1|plsu]].
+
+==== <nowiki>bitAnd(expr1[, expr2])</nowiki> ====
+An expression which evaluates each bit of its numeric operands to the lower of the two (01011100b and 10111011b become 00011000b, for example).
+
+==== <nowiki>bitXor(expr1[, expr2])</nowiki> ====
+An expression which evaluates each bit of its numeric operands to the absolute difference between the two (01011100b xor 10111011b become 11100111b, for example).
+
+==== <nowiki>bitLeft(expr1[, expr2])</nowiki> ====
+An expression which shifts each bit of its first numeric operand left by its second numeric operand (00010110b << 3 becomes 10110000b, for example). This is the same result as multiplying the first operand by 2 to the power of the second operand.
+
+==== <nowiki>bitRight(expr1[, expr2])</nowiki> ====
+An expression which shifts each bit of its first numeric operand right by its second numeric operand (00010110b >> 3 becomes 00000010b, for example). This is the same result as dividing the first operand by 2 to the power of the second operand.
+
+=== Binary Logic Functions ===
+Logic functions are designed to evaluate to <code>true</code> or <code>false</code>. Binary functions have two operands.
+
+==== <nowiki>or(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if either boolean operand evaluates to <code>true</code>.
+
+==== <nowiki>and(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if both boolean operands evaluate to <code>true</code>.
+
+==== <nowiki>lessThan(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first numeric operand is strictly less than the second numeric operand.
+
+==== <nowiki>lessThanEquals(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first numeric operand is less than or equal to the second numeric operand.
+
+==== <nowiki>greaterThan(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first numeric operand is strictly greater than the second numeric operand.
+
+==== <nowiki>greaterThanEquals(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first numeric operand is greater than or equal to the second numeric operand.
+
+==== <nowiki>equals(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if both operands are equal.
+
+==== <nowiki>notEqualTo(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if both operands are not equal.
+
+==== <nowiki>is(expr1[, expr2])</nowiki> ====
+Similar to [[JSQL/expr#equalsexpr1-expr2|equals]], except it will return a boolean value even when its operands are <code>null</code>.
+
+==== <nowiki>isNot(expr1[, expr2])</nowiki> ====
+Similar to [[JSQL/expr#notequaltoexpr1-expr2|notEqualTo]], except it will return a boolean value even when its operands are <code>null</code>.
+
+==== <nowiki>in(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first operand exists within the collection represented by the second operand.
+
+==== <nowiki>notIn(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first operand does not exist within the collection represented by the second operand.
+
+==== <nowiki>like(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first string operand matches the pattern given by the second string operand.
+
+<code>like</code> performs a case-insensitive comparison. In the pattern (second) operand, "%" is zero or more unspecified characters, "%%" is a percent symbol, "_" is any single character, and "__" is an underscore.
+
+==== <nowiki>notLike(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first string operand does not match the pattern given by the second string operand.
+
+<code>notLike</code> performs a case-insensitive comparison. In the pattern (second) operand, "%" is zero or more unspecified characters, "%%" is a percent symbol, "_" is any single character, and "__" is an underscore.
+
+==== <nowiki>glob(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first string operand matches the pattern given by the second string operand.
+
+<code>glob</code> performs a case-sensitive comparison. In the pattern (second) operand, "*" is zero or more unspecified characters, "**" is an asterisk, "?" is any single character, and "??" is a question mark.
+
+==== <nowiki>notGlob(expr1[, expr2])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first string operand does not the pattern given by the second string operand.
+
+<code>notGlob</code> performs a case-sensitive comparison. In the pattern (second) operand, "*" is zero or more unspecified characters, "**" is an asterisk, "?" is any single character, and "??" is a question mark.
+
+==== <nowiki>regex(expr1[, regex])</nowiki> ====
+An expression which evaluates to <code>true</code> if the first string operand matches the patter given by the second string operand.
+
+The pattern (second) operand for <code>regex</code> has access to the full range of regular expression syntax.
+
+=== Aggregate Functions ===
+Aggregate functions are designed to perform operations on collections of data, distilling them to a single value.
+
+==== <nowiki>avg([expr])</nowiki> ====
+An expression which evaluates the average of all numeric values in the collection.
+
+==== <nowiki>count([expr])</nowiki> ====
+An expression which evaluates the number of non-null values in the collection. If <code>expr</code> is not provided, all values in the collection will be counted.
+
+==== <nowiki>groupConcat([expr[, separator]])</nowiki> ====
+An expression which concatenates the non-null values in the collection into a string, joined by <code>separator</code>. If <code>separator</code> is not provided, "," is used.
+
+==== <nowiki>max([expr])</nowiki> ====
+An expression which evaluates the maximum non-null numeric value in the collection.
+
+==== <nowiki>min([expr])</nowiki> ====
+An expression which evaluates the minimum non-null numeric value in the collection.
+
+==== <nowiki>sum([expr])</nowiki> ====
+An expression which evaluates the sum of all non-null numeric values in the collection. If all values are <code>null</code>, the result will be <code>null</code>.
+
+==== <nowiki>total([expr])</nowiki> ====
+An expression which evaluates the sum of all non-null numeric values in the collection. If all values are <code>null</code>, the result will be 0.
+
+=== Core Functions ===
+Core functions are more designed to be used in table records as opposed to where clauses (like the logic functions). The core functions categorization also includes functions which reach into the guts of the database.
+
+==== <nowiki>abs([expr])</nowiki> ====
+An expression which evaluates to the absolute value of its numeric operand.
+
+==== changes() ====
+An expression which evaluates to the return value of the last [[JSQL/insert|insert]], [[JSQL/update|update]], or [[JSQL/delete|delete]] operation performed on the database.
+
+==== char(...args) ====
+An expression which evaluates to the string composed of the unicode point values of the numeric operands. If no arguments are passed to this function, it will result in an empty string.
+
+==== coalesce(...args) ====
+An expression which evaluates to a copy of its first non-null argument, or <code>null</code> if all arguments are <code>null</code>.
+
+==== <nowiki>ifnull(expr1[, expr2])</nowiki> ====
+Equivalent to [[JSQL/expr#coalesceargs|coalesce]] with two arguments.
+
+==== lastInsertRowid() ====
+An expression which evaluates to the rowid of the last [[JSQL/insert|inserted] row. If the table has any autoincrement columns, the first such column will be used as the rowid. Otherwise, [[JSQL#cls|uuid]] will be used to generate the rowid.
+
+==== <nowiki>length([expr])</nowiki> ====
+An expression which evaluates to the number of characters in the string operand.
+
+==== <nowiki>lower([expr])</nowiki> ====
+An expression which evaluates to the string operand in all lower-case.
+
+==== <nowiki>ltrim([expr[, charset]])</nowiki> ====
+An expression which evaluates to the string operand trimmed of characters in <code>charset</code> on the left side. If <code>charset</code> is unspecified, whitespace will be used.
+
+==== max(...args) ====
+An expression which evaluates to the maximum numeric argument, or <code>null</code> if any argument is <code>null</code>.
+
+==== min(...args) ====
+An expression which evaluates to the minimum numeric argument, or <code>null</code> if any argument is <code>null</code>.
+
+==== <nowiki>nullif(expr1[, expr2])</nowiki> ====
+An expression which evaluates to the first argument if the arguments are different or <code>null</code> if they are the same.
+
+==== random() ====
+An expression which evaluates to a random number between -4503599627370495 and 4503599627370495. These numbers are chosen instead of the values from SQLite or constants from <code>Number</code> because their difference is 9007199254740990, and <code>Number.MAX_SAFE_INTEGER</code> is 9007199254740991. In other words, this is 1 short of the maximum possible range for producing random numbers in JavaScript without risking serious rounding errors.
+
+==== <nowiki>replace(needle, replace[, expr])</nowiki> ====
+An expression which evaluates to the string <code>expr</code> with all instances of the string <code>needle</code> replaced with the string <code>replace</code>.
+
+==== <nowiki>round([expr[, digits]])</nowiki> ====
+An expression which evaluates to the numeric operand rounded to <code>decimal</code> decimal places. If <code>decimal</code> is not provided, it is treated as 0 (round to the nearest whole number).
+
+==== <nowiki>rtrim([expr[, charset]])</nowiki> ====
+An expression which evaluates to the string operand trimmed of characters in <code>charset</code> on the right side. If <code>charset</code> is unspecified, whitespace will be used.
+
+==== <nowiki>substr(start[, length[, expr]])</nowiki> ====
+An expression which evaluates to the portion of the string <code>expr</code> starting from the number <code>start</code> and going for <code>length</code> characters. If <code>length</code> is negative, the evaluated string will have characters before the <code>start</code> index, instead of after. If <code>length</code> is omitted, the evaluated string will be from <code>start</code> until the end of <code>expr</code>. If <code>start</code> is negative, it will count from the end of <code>expr</code> instead of the beginning. If <code>start</code> is omitted, it will be treated as 0 (the start of <code>expr</code>).
+
+==== totalChanges() ====
+An expression which evaluates to the total number of [[JSQL/expr#changes|changes]] in the database since it was created. This number will be set to 0 when the script is installed and when you upgrade to a new version of the script.
+
+==== <nowiki>trim([expr[, charset]])</nowiki> ====
+An expression which evaluates to the string operand trimmed of characters in <code>charset</code> on both sides. If <code>charset</code> is unspecified, whitespace will be used.
+
+==== <nowiki>typeof([expr])</nowiki> ====
+An expression which evaluates to the type of its operand, one of:
+* null
+* boolean (<code>true</code> or <code>false</code>)
+* integer (a <code>Number</code> with no decimal part)
+* real (a <code>Number</code> with a decimal part)
+* text (a <code>String</code>)
+* date (a <code>Date</code>)
+* blob (some other <code>Object</code>)
+
+==== <nowiki>upper([expr])</nowiki> ====
+An expression which evaluates to the string operand in all upper-case.
