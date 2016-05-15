@@ -7,61 +7,51 @@ This is the first place options are set, and has default values which have some 
 |-
 ! Option
 ! Type
-! Default
 ! Used by
 ! Description
 |-
 | typeHandlers
 | Array of Strings or Functions
-| []
 | [[JSQL/createTable|createTable]], [[JSQL/alterTable|alterTable]]
 | Additional handlers for custom column types. Calling <code>cls.registerTypeHandler</code> is preferred, but this option (ha!) is available.
 |-
 | autoIncrementStartValue
 | Number
-| 1
 | [[JSQL/createTable|createTable]], [[JSQL/alterTable|alterTable]]
 | The starting value for an autoincrement field
 |-
 | createTableIfNotExists
 | Boolean
-| true
 | [[JSQL/createTable|createTable]]
 | Suppresses the error that would be generated when attempting to create a table that already exists
 |-
 | dropTableIfExists
 | Boolean
-| true
 | [[JSQL/dropTable|dropTable]]
 | Suppress the error that would be generated when attempting to drop a table that doesn't exist
 |-
 | createTriggerIfNotExists
 | Boolean
-| true
 | [[JSQL/createTrigger|createTrigger]]
 | Suppress the error that would be generated when attempting to create a trigger that already exists
 |-
 | dropTriggerIfExists
 | Boolean
-| true
 | [[JSQL/dropTrigger|dropTrigger]]
 | Suppress the error that would be generated when attempting to drop a trigger that doesn't exist
 |-
 | useTransaction
 | cls.Transaction
-| null
 | [[JSQL/createTable|createTable]], [[JSQL/alterTable|alterTable]], [[JSQL/dropTable|dropTable]], [[JSQL/delete|delete]], [[JSQL/insert|insert]], [[JSQL/update|update]], [[JSQL/createTrigger|createTrigger]], [[JSQL/dropTrigger|dropTrigger]]
 | Adds a query to the given <code>Transaction</code> instead of executing it immediately
 |-
 | selectAsObjects
 | Boolean
-| true
 | [[JSQL/select|select]]
 | The return value from a <code>select</code> query will be an array of objects, instead of an array of arrays. Each key in the objects will be the name of the column.
 |-
 | triggerParamsAsObjects
 | Boolean
-| true
 | [[JSQL/delete|delete]], [[JSQL/insert|insert]], [[JSQL/update|update]]
 | The parameters passed to trigger callback functions will be arrays of objects, instead of arrays of arrays. Each key in the objects will be the name of the column.
 |}
