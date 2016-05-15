@@ -1,0 +1,162 @@
+ insert(tableName[, options])
+
+JSQL query used to create a new record in the database.
+
+== Parameters ==
+=== tableName ===
+The name of the table to insert into. <code>insert</code> will throw an error if <code>tableName</code> is an empty string or ends with a period.
+
+If the name contains a space, everything after the last space will be ignored.
+
+If the name contains a period, everything before the last period (which is also before the last space) will be used to choose the schema to store the table in. If the name does not contain a period, the default schema will be used.
+
+The name "triggers" is reserved, and may not be used for the table.
+
+=== options ''(optional)'' ===
+''See [[JSQL/options|options]] for additional information.''
+
+Options for modifying the behavior of the <code>insert</code> query.
+{|
+|-
+! Property
+! Default
+! Explanation
+|-
+| useTransaction
+| null
+| If set to a <code>Transaction</code> object, executing the query will add the query to the transaction's queue instead of actually executing it.
+|}
+
+== Returns ==
+The <code>insert</code> function returns a <code>Insert</code> object, which is a subclass of <code>cls.QueryBuilder</code>. This object has the following functions you can use to build your query:
+
+=== <nowiki>field(name[, value])</nowiki> ===
+Sets a single field of the record to be inserted, and optionally the value for that field.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| name
+| String
+| No
+| Must be non-empty
+|-
+| value
+| ''varies''
+| Yes
+| The value will be fed into the type handler for the given field before being stored in the database.
+|}
+
+=== value(value) ===
+Sets a single value of the record to be inserted.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| value
+| ''varies''
+| No
+| The value will be fed into the type handler for the given field before being stored in the database.
+|}
+
+=== <nowiki>fields(names[, values])</nowiki> ===
+Sets multiple fields of the record to be inserted, and optionally the values for those fields.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| names
+| Array of Strings
+| No
+| Must have at least one element, and all elements must be non-empty.
+|-
+| values
+| Array
+| Yes
+| Must have the same number of elements as <code>names</code>. Each value will be fed into the type handler for the given field before being stored in the database.
+|}
+
+=== fields(...names) ===
+Sets multiple fields of the record to be inserted.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| names
+| String args
+| No
+| Must have at least one argument, and all arguments must be non-empty.
+|}
+
+=== fields(fields) ===
+Sets multiple fields of the record to be inserted as well as their values.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| fields
+| Object
+| No
+| Must have at least one key. Each key must be a non-empty string. Each value will be fed into the type handler for the given field before being stored in the database.
+|}
+
+=== values(values) ===
+Sets multiple values of the record to be inserted.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| values
+| Array or args
+| No
+| Must have at least one element or at least one argument. Each value will be fed into the type handler for the given field before being stored in the database.
+|}
+
+=== sub(qb) ===
+Creates zero or more records to insert into the table by selecting from a table in the database.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| qb
+| cls.Select
+| No
+| This function may only be called once for a given insert. Do not call <code>execute</code> on the select being passed to this function. For example: <code>jsql.insert('my_table').sub(jsql.select('your_table').where(ex)).execute()</code>, not <code>jsql.insert('my_table').sub(jsql.select('your_table').where(ex).execute()).execute()</code>
+|}
+
+=== <nowiki>execute([options])</nowiki> ===
+Performs the insert operation.
+
+<code>options.useTransaction</code> can override the same option specified in [[JSQL/createTable#options-optional|createTable]] and <code>cls.DefaultOptions</code>.
+
+If the number of fields and the number of values specified by various calls to <code>field</code>, <code>value</code>, <code>fields</code>, and <code>values</code> are not the same, this function will throw an error. The same is true if there are any fields specified by <code>field</code> or <code>fields</code> which are not fields in the table.
+
+This function will return the number of records inserted. If [[JSQL/insert#subqb|sub]] is used, that number will be the number of records returned by the select query. Otherwise, it will be 1.
