@@ -2,7 +2,7 @@
 
 JSQL query used to delete a table from the database.
 
-## Parameters
+== Parameters ==
 === tableName ===
 The name of the table to drop. <code>dropTable</code> will throw an error if <code>tableName</code> is an empty string or ends with a period.
 
