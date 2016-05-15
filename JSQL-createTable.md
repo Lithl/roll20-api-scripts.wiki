@@ -19,6 +19,7 @@ _See [[options|JSQL/options]] for additional information._
 Options for modifying the behavior of the `createTable` query.
 * `createTableIfNotExists`: (default: `true`) if the named table already exists and this option is `false`, the query will throw an error.
 * `ifNotExists`: alias for `createTableIfNotExists`
+* `useTransaction`: (default: `null`) if set to a `Transaction` object, executing the query will add the query to the transaction's queue instead of actually executing it.
 * Any options used by the chained methods, below.
 
 ## Returns
@@ -49,6 +50,6 @@ None of the fields specified with this function will be autoincrement.
 ### execute([options])
 Performs the table creation operation.
 
-`options.createTableIfNotExists` or `options.ifNotExists` can override the same options specified in `createTable` and `cls.DefaultOptions.createTableIfNotExists`. If `options.useTransaction` is a `Transaction` object, the create table operation will be added to the transaction's queue instead of executing immediately.
+`options.createTableIfNotExists` or `options.ifNotExists` and `options.useTransaction` can override the same options specified in `createTable` and `cls.DefaultOptions.createTableIfNotExists`.
 
 This function will return `true` if the table is created successfully. If `options.createTableIfNotExists` is `true` and the table already exists, this function will return `false`. If `options.createTableIfNotExists` is `false` and the table already exists, this function will throw an error.
