@@ -18,7 +18,7 @@ Clears the queue of queries to perform in the transaction, and restores the data
 Clears the queue of queries to perform in the transaction, and opens the transaction so that it can be used again. (If you call [[JSQL/transaction#commitoptions|commit]], you cannot call it a second time until you call <code>reset</code>.)
 
 === addAction(action) ===
-Adds an action to the transaction queue. '''This is not necessary for client code use,''' as passing the transaction as the value of <code>options.useTransaction</code> will accomplish this already.
+Adds an action to the transaction queue. '''This is not necessary for client code use,''' as passing the transaction as the value of <code>options.useTransaction</code> to your various query methods (or setting it in <code>cls.DefaultOptions</code>) will accomplish this already.
 
 === <nowiki>commit([options])</nowiki> ===
 Perform each JSQL query in the transaction queue in order. <code>options</code> can override the same options specified in [[JSQL/transaction#options-optional|transaction]] and <code>cls.DefaultOptions</code>. The options will be passed to the <code>execute</code> function of each query in the queue.
