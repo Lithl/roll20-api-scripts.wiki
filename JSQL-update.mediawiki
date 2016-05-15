@@ -1,0 +1,165 @@
+ update(tableName[, options])
+
+JSQL query used to update a record in the database.
+
+== Parameters ==
+=== tableName ===
+The name of the table to update. <code>update</code> will throw an error if <code>tableName</code> is an empty string or ends with a period.
+
+If the name contains a space, everything after the last space will be ignored.
+
+If the name contains a period, everything before the last period (which is also before the last space) will be used to choose the schema to store the table in. If the name does not contain a period, the default schema will be used.
+
+The name "triggers" is reserved, and may not be used for the table.
+
+=== options ''(optional)'' ===
+''See [[JSQL/options|options]] for additional information.''
+
+Options for modifying the behavior of the <code>update</code> query.
+{|
+|-
+! Property
+! Default
+! Explanation
+|-
+| useTransaction
+| null
+| If set to a <code>Transaction</code> object, executing the query will add the query to the transaction's queue instead of actually executing it.
+|}
+
+== Returns ==
+The <code>update</code> function returns a <code>Update</code> object, which is a subclass of <code>cls.QueryBuilder</code>. This object has the following functions you can use to build your query:
+
+=== <nowiki>field(name[, value])</nowiki> ===
+Sets a single field of the records to be updated, and optionally the value for that field.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| name
+| String
+| No
+| Must be non-empty
+|-
+| value
+| ''varies''
+| Yes
+| The value will be fed into the type handler for the given field before being stored in the database.
+|}
+
+=== value(value) ===
+Sets a single value of the records to be updated.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| value
+| ''varies''
+| No
+| The value will be fed into the type handler for the given field before being stored in the database.
+|}
+
+=== <nowiki>fields(names[, values])</nowiki> ===
+Sets multiple fields of the records to be updated, and optionally the values for those fields.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| names
+| Array of Strings
+| No
+| Must have at least one element, and all elements must be non-empty.
+|-
+| values
+| Array
+| Yes
+| Must have the same number of elements as <code>names</code>. Each value will be fed into the type handler for the given field before being stored in the database.
+|}
+
+=== fields(...names) ===
+Sets multiple fields of the records to be updated.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| names
+| String args
+| No
+| Must have at least one argument, and all arguments must be non-empty.
+|}
+
+=== fields(fields) ===
+Sets multiple fields of the records to be updated as well as their values.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| fields
+| Object
+| No
+| Must have at least one key. Each key must be a non-empty string. Each value will be fed into the type handler for the given field before being stored in the database.
+|}
+
+=== values(values) ===
+Sets multiple values of the records to be updated.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| values
+| Array or args
+| No
+| Must have at least one element or at least one argument. Each value will be fed into the type handler for the given field before being stored in the database.
+|}
+
+=== where(...expr) ===
+Creates a condition to limit what records are updated. See [[JSQL/expr|expr]] for more information.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| expr
+| ''varies'' args
+| No
+| At least one argument must be supplied. For each argument:
+* If it is an instance of <code>cls.Expression</code>, that expression will be used.
+* If it is a String, it will be parsed into an Expression
+* Otherwise, it will be the operand to an <code>Identity</code> Expression
+|}
+
+=== <nowiki>execute([options])</nowiki> ===
+Performs the update operation.
+
+<code>options.useTransaction</code> can override the same option specified in [[JSQL/insert#options-optional|insert]] and <code>cls.DefaultOptions</code>.
+
+If the number of fields and the number of values specified by various calls to <code>field</code>, <code>value</code>, <code>fields</code>, and <code>values</code> are not the same, this function will throw an error.
+
+This function will return the number of records updated.
