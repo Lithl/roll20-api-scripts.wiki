@@ -1,0 +1,91 @@
+ alterTable(tableName[, options])
+
+JSQL query used to alter an existing table in the database.
+
+== Parameters ==
+=== tableName ===
+The name of the table to create. <code>alterTable</code> will throw an error if <code>tableName</code> is an empty string or ends with a period.
+
+If the name contains a space, everything after the last space will be ignored.
+
+If the name contains a period, everything before the last period (which is also before the last space) will be used to choose the schema to store the table in. If the name does not contain a period, the default schema will be used.
+
+=== options ''(optional)'' ===
+''See [[JSQL/options|options]] for additional information.''
+
+Options for modifying the behavior of the <code>createTable</code> query.
+{|
+|-
+! Property
+! Default
+! Explanation
+|-
+| useTransaction
+| null
+| If set to a <code>Transaction</code> object, executing the query will add the query to the transaction's queue instead of actually executing it.
+|-
+||
+||
+| Any options used by the chained methods, below.
+|}
+
+== Returns ==
+=== rename(tableName) ===
+=== <nowiki>field(name, typeHandler[, autoincrement[, options]])</nowiki> ===
+Adds a column to the table that will be created.
+
+{|
+|-
+! Parameter
+! Expected type
+! Optional
+! Remarks
+|-
+| name
+| String
+| No
+| Must be a non-empty
+|-
+| typeHandler
+| String or Function
+| No
+| Must be a registered type handler. <code>Number</code> ("number"), <code>String</code> ("string"), <code>Boolean</code> ("boolean"), <code>Object</code> ("object"), and <code>Date</code> ("date") are registered automatically by the JSQL script.
+|-
+| autoincrement
+| Boolean
+| Yes
+| If <code>typeHandler</code> is not either <code>Number</code> or the string "number", <code>autoincrement</code> will be <code>false</code> regardless of the specified value. When inserting a new record, if you do not specify a value for an autoincrement column (or specify <code>null</code>, 0, or a negative value), the value used will be one greater than the last inserted value for that column.
+
+If a table contains any autoincrement columns, the first such column will be used for each record's row ID, used for update and delete operations. Because of this, it is strongly recommended that you do _not_ specify the value of autoincrement columns when inserting rows, as that could cause duplicate row IDs, which could cause logical errors in future insert or update operations.
+|-
+| options
+| Object
+| Yes
+| * <code>typeHandlers</code>: (default: <code>[]</code>) an array of additional type handlers. You can use this to include custom types without calling <code>cls.registerTypeHandler</code>, but the register function is recommended.
+* <code>autoincrementStartValue</code>: (default: 1) the value to use for this column in the first record inserted.
+|}
+
+=== <nowiki>fields(fields[, options])</nowiki> ===
+Adds multiple columns (in an arbitrary order) to the table that will be created.
+
+{|
+|-
+! Parameter
+! Expected type
+! Optional
+! Remarks
+|-
+| fields
+| Object
+| Yes
+| The object's keys will be used for field names, and the object's values will be the type handlers. This function simply iterates over all key:value pairs in <code>fields</code> and calls [[JSQL/alterTable#fieldname-typehandler-autoincrement-options|field]].
+
+None of the fields specified with this function will be autoincrement.
+|}
+
+=== drop(name) ===
+=== renameField(from, to) ===
+=== <nowiki>incrementField(field[, increment])</nowiki> ===
+=== <nowiki>resetFieldIndex(field[, index[, options]])</nowiki> ===
+=== <nowiki>changeFieldType(field, typeHandler[, options])</nowiki> ===
+=== <nowiki>execute([options])</nowiki> ===
