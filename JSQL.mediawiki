@@ -12,7 +12,10 @@ JSQL creates the following objects in the global scope:
 | Not created if another variable or function with the same name exists. This is equal to <code>bshields.jsql.sql</code>
 |-
 | $
-| Not create if another variable or function with the same name exists. This is similar to <code>bshields.jsql.sql</code>
+| Not created if another variable or function with the same name exists. This is similar to <code>bshields.jsql.sql</code>
+|-
+| $$
+| Not created if another variable or function with the same name exists. This is similar to <code>bshields.jsql.sql.expr</code>
 |}
 
 == The jsql Object ==
@@ -212,3 +215,16 @@ You can call '''any''' of the functions available to <code>jsql</code> as functi
  jsql.expr().equals('name', 'Brian');
  $.expr().equals('name', 'Brian');
  $().equals('name', 'Brian');
+
+== The $$ Object ==
+Reducing keystrokes for writing expressions by another hair, you can use <code>$$</code> as a shortcut to creating a new <code>Expression</code> object. <code>$$</code> has a function for each of the <code>Expression</code> builder functions. For example:
+
+ // these expressions are all equivalent
+ jsql.expr().equals('name', 'Brian');
+ $.expr().equals('name', 'Brian');
+ $().equals('name', 'Brian');
+ $$.equals('name', 'Brian');
+
+You can use whatever you feel most comfortable with!
+
+Do note that with the <code>$$</code> option, you cannot provide an initial/identity value as with <code>jsql.expr(val)</code>, <code>$.expr(val)</code>, or <code>$(val)</code>. The first function call from <code>$$</code> '''must''' include all options expression parameters, but subsequent chained calls can safely omit the last one, just like other uses of <code>expr</code>.
