@@ -1,0 +1,101 @@
+JSQL has a cascading options system. Each section below specified an place where options can be set; each subsequent option setting will overwrite the options above it (with some exceptions, which will be noted).
+
+== cls.DefaultOptions ==
+This is the first place options are set, and has default values which have some sanity to them. Most consumer code will be happy with these values, and will not need to do anything with options at all. If you want to write a piece of code to modify JSQL options across your whole campaign, modifying the values of <code>cls.DefaultOptions</code> is the way to do it.
+
+{|
+|-
+! Option
+! Type
+! Default
+! Used by
+! Description
+|-
+| typeHandlers
+| Array of Strings or Functions
+| []
+| [[JSQL/createTable|createTable]], [[JSQL/alterTable|alterTable]]
+| Additional handlers for custom column types. Calling <code>cls.registerTypeHandler</code> is preferred, but this option (ha!) is available.
+|-
+| autoIncrementStartValue
+| Number
+| 1
+| [[JSQL/createTable|createTable]], [[JSQL/alterTable|alterTable]]
+| The starting value for an autoincrement field
+|-
+| createTableIfNotExists
+| Boolean
+| true
+| [[JSQL/createTable|createTable]]
+| Suppresses the error that would be generated when attempting to create a table that already exists
+|-
+| dropTableIfExists
+| Boolean
+| true
+| [[JSQL/dropTable|dropTable]]
+| Suppress the error that would be generated when attempting to drop a table that doesn't exist
+|-
+| createTriggerIfNotExists
+| Boolean
+| true
+| [[JSQL/createTrigger|createTrigger]]
+| Suppress the error that would be generated when attempting to create a trigger that already exists
+|-
+| dropTriggerIfExists
+| Boolean
+| true
+| [[JSQL/dropTrigger|dropTrigger]]
+| Suppress the error that would be generated when attempting to drop a trigger that doesn't exist
+|-
+| useTransaction
+| cls.Transaction
+| null
+| [[JSQL/createTable|createTable]], [[JSQL/alterTable|alterTable]], [[JSQL/dropTable|dropTable]], [[JSQL/delete|delete]], [[JSQL/insert|insert]], [[JSQL/update|update]], [[JSQL/createTrigger|createTrigger]], [[JSQL/dropTrigger|dropTrigger]]
+| Adds a query to the given <code>Transaction</code> instead of executing it immediately
+|-
+| selectAsObjects
+| Boolean
+| true
+| [[JSQL/select|select]]
+| The return value from a <code>select</code> query will be an array of objects, instead of an array of arrays. Each key in the objects will be the name of the column.
+|-
+| triggerParamsAsObjects
+| Boolean
+| true
+| [[JSQL/delete|delete]], [[JSQL/insert|insert]], [[JSQL/update|update]]
+| The parameters passed to trigger callback functions will be arrays of objects, instead of arrays of arrays. Each key in the objects will be the name of the column.
+|}
+
+== User Options ==
+Using One-Click Install features, you can set the value of most options without touching code. This category does not quite ''overwrite'' the <code>cls.DefaultOptions</code>, it is merely a different means of setting their values. If you set the values of <code>cls.DefaultOptions</code> in code later, that value will beat the User Options value until you change the User Options again.
+
+All options in <code>cls.DefaultOptions</code> can be set from User Options except <code>typeHandlers</code> and <code>useTransaction</code>.
+
+== cls.QueryBuilder Constructors ==
+Each of the <code>cls.QueryBuilder</code> subclasses (<code>CreateTable</code>, <code>AlterTable</code>, <code>DropTable</code>, <code>Delete</code>, <code>Insert</code>, <code>Update</code>, <code>Select</code>, <code>CreateTrigger</code>, and <code>DropTrigger</code>) can have an options object passed to their constructor. Any values in this object will overwrite equivalent values from <code>cls.DefaultOptions</code> for that query only.
+
+=== CreateTable and CreateTrigger ===
+In addition to the values from <code>cls.DefaultOptions</code>, you can use <code>ifNotExists</code> as an alias for <code>createTableIfNotExists</code> and <code>createTriggerIfNotExists</code>.
+
+=== DropTable and DropTrigger ===
+In addition to the values from <code>cls.DefaultOptions</code>, you can use <code>ifExists</code> as an alias for <code>dropTableIfExists</code> and <code>dropTriggerIfExists</code>.
+
+== cls.Block Functions ==
+Certain <code>cls.Block</code> functions can accept can have an options object passed to them. Options passed to these functions cannot be overwritten, because the values are used immediately.
+
+{|
+|-
+! Option
+! Function
+|-
+| typeHandlers
+| [[JSQL/createTable#fieldname-typehandler-autoincrement-options|createTable#field]], [[JSQL/createTable#fieldsfields-options|createTable#fields]], [[JSQL/alterTable#fieldname-typehandler-autoincrement-options|alterTable#field]], [[JSQL/alterTable#fieldsfields-options|alterTable#fields]], [[JSQL/alterTable#changefieldtypefield-typehandler-options|alterTable#changeFieldType]]
+|-
+| autoincrementStartValue
+| [[JSQL/alterTable#resetfieldindexfield-index-options|alterTable#resetFieldIndex]]
+|}
+
+== execute() and commit() ==
+Any options relevant to the query (other than ones passed to <code>cls.Block</code> functions, mentioned in the section above) can be overridden in the execute function.
+
+Because of the way transactions function, any options you would otherwise to pass to <code>execute</code> in a transaction-based query must be options on the <code>Transaction</code> object. That means either passing them to the <code>Transaction</code> constructor (<code>jsql.transaction(...)</code>) or to the transaction's <code>commit</code>.
