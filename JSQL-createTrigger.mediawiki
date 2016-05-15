@@ -1,0 +1,215 @@
+ createTrigger(triggerName, tableName[, options])
+
+JSQL query used to create a new trigger in the database. A trigger watches a specific table for [[JSQL/insert|insert]] queries, [[JSQL/delete|delete]] queries, or [[JSQL/update|update]] queries (possibly for only specific fields in an update query). When the appropriate query occurs, the trigger will fire one or more callback functions before the query is processed, after the query is processed, or instead of processing the query. "Instead" triggers can alter the normal return value of the query.
+
+== Parameters ==
+=== triggerName ===
+The name of the trigger to create. <code>createTrigger</code> will throw an error if <code>triggerName</code> is an empty string or ends with a period.
+
+If the name contains a space, everything after the last space will be ignored.
+
+If the name contains a period, everything before the last period (which is also before the last space) will be used to choose the schema to store the trigger in. If the name does not contain a period, the default schema will be used.
+
+=== tableName ===
+The name of the table to watch with the trigger. <code>createTrigger</code> will throw an error if <code>tableName</code> is an empty string.
+
+The name "triggers" is reserved, and may not be used for the table.
+
+Note that the table must be in the same schema as the trigger.
+
+=== options ''(optional)'' ===
+''See [[JSQL/options|options]] for additional information.''
+
+Options for modifying the behavior of the <code>createTable</code> query.
+{|
+|-
+! Property
+! Default
+! Explanation
+|-
+| createTriggerIfNotExists
+| true
+| If the named trigger already exists and this option is <code>false</code>, the query will throw an error.
+|-
+| ifNotExists
+||
+| Alias for <code>createTriggerIfNotExists</code>
+|-
+| useTransaction
+| null
+| If set to a <code>Transaction</code> object, executing the query will add the query to the transaction's queue instead of actually executing it.
+|}
+
+== Returns ==
+The <code>createTrigger</code> function returns a <code>CreateTrigger</code> object, which is a subclass of <code>cls.QueryBuilder</code>. This object has the following functions you can use to build your query:
+
+=== <nowiki>after([action[, ...columns]])</nowiki> ===
+Sets the timing of the trigger to <code>cls.TriggerEventBlock.When.After</code> and optionally set the trigger action as well.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| action
+| String or cls.TriggerEventBlock.Action
+| Yes
+| If <code>action</code> is a string, it must be one of "delete", "insert", or "update".
+|-
+| columns
+| String args
+| Yes
+| Each element must be non-empty
+|}
+
+=== <nowiki>before([action[, ...columns]])</nowiki> ===
+Sets the timing of the trigger to <code>cls.TriggerEventBlock.When.Before</code> and optionally set the trigger action as well.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| action
+| String or cls.TriggerEventBlock.Action
+| Yes
+| If <code>action</code> is a string, it must be one of "delete", "insert", or "update".
+|-
+| columns
+| String args
+| Yes
+| Each element must be non-empty
+|}
+
+=== <nowiki>instead([action[, ...columns]])</nowiki> ===
+Sets the timing of the trigger to <code>cls.TriggerEventBlock.When.Instead</code> and optionally set the trigger action as well.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| action
+| String or cls.TriggerEventBlock.Action
+| Yes
+| If <code>action</code> is a string, it must be one of "delete", "insert", or "update".
+|-
+| columns
+| String args
+| Yes
+| Each element must be non-empty
+|}
+
+=== <nowiki>delete([when])</nowiki> ===
+Sets the action of the trigger to <code>cls.TriggerEventBlock.Action.Delete</code> and optionally set the trigger timing as well.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| when
+| String or cls.TriggerEventBlock.When
+| Yes
+| If <code>when</code> is a string, it must be one of "before", "after", "instead", or "instead of".
+|}
+
+=== <nowiki>insert([when])</nowiki> ===
+Sets the action of the trigger to <code>cls.TriggerEventBlock.Action.Insert</code> and optionally set the trigger timing as well.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| when
+| String or cls.TriggerEventBlock.When
+| Yes
+| If <code>when</code> is a string, it must be one of "before", "after", "instead", or "instead of".
+|}
+
+=== <nowiki>update([when[, ...columns]])</nowiki> ===
+Sets the action of the trigger to <code>cls.TriggerEventBlock.Action.Update</code> and optionally set the trigger timing and watched columns as well.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| when
+| String or cls.TriggerEventBlock.When
+| Yes
+| If <code>when</code> is a string, it must be one of "before", "after", "instead", or "instead of".
+|-
+| columns
+| String args
+| Yes
+| Each element must be non-empty
+|}
+
+=== beforeDelete() ===
+Shortcut for calling [[JSQL/createTrigger#beforeaction-columns|before]] and [[JSQL/createTrigger#deletewhen|delete]].
+
+=== afterDelete() ===
+Shortcut for calling [[JSQL/createTrigger#afteraction-columns|after]] and [[JSQL/createTrigger#deletewhen|delete]].
+
+=== insteadOfDelete() ===
+Shortcut for calling [[JSQL/createTrigger#insteadaction-columns|before]] and [[JSQL/createTrigger#deletewhen|delete]].
+
+=== beforeInsert() ===
+Shortcut for calling [[JSQL/createTrigger#beforeaction-columns|before]] and [[JSQL/createTrigger#insertwhen|insert]].
+
+=== afterInsert() ===
+Shortcut for calling [[JSQL/createTrigger#afteraction-columns|after]] and [[JSQL/createTrigger#insertwhen|insert]].
+
+=== insteadOfInsert() ===
+Shortcut for calling [[JSQL/createTrigger#insteadaction-columns|instead]] and [[JSQL/createTrigger#insertwhen|insert]].
+
+=== beforeUpdate() ===
+Shortcut for calling [[JSQL/createTrigger#beforeaction-columns|before]] and [[JSQL/createTrigger#updatewhen|update]].
+
+=== afterUpdate() ===
+Shortcut for calling [[JSQL/createTrigger#afteraction-columns|after]] and [[JSQL/createTrigger#updatewhen|update]].
+
+=== insteadOfUpdate() ===
+Shortcut for calling [[JSQL/createTrigger#insteadaction-columns|instead]] and [[JSQL/createTrigger#updatewhen|update]].
+
+=== function(callback) ===
+Adds a callback to the list that the trigger will fire.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| callback
+| String or Function
+| No
+| If <code>callback</code> is a string, it must represent function code. The simplest way to achieve this is to call <code>toString</code> on a user-defined function. Library functions (either from core JavaScript or the Roll20 library) will not work properly as callbacks.
+
+The parameters that will be passed to the callback function depend on the action of the trigger:
+* '''insert:''' The function will receive one parameter, which will be an array of new rows to be inserted. Most of the time, this array will have one element, but if [[JSQL/insert#subqb|sub]] is used in the insert query, it is possible that multiple rows will be inserted. For '''before''' triggers, modifying the contents of the array will modify what gets inserted.
+* '''update:''' The function will receive two parameters. The first will be an array of rows with the changes made by (or which will be made by) the query. The second will be an array of the same rows before those changes. For '''before''' triggers, modifying the contents of the first array will modify what gets updated. If you change the rowids, you will change which rows get updated, and if you change the data, you will change what the records get updated to.
+* '''delete:''' The function will will receive one parameter, which will be an array of rows to be deleted. For '''before''' triggers, modifying the rowids will change which rows get deleted.
+|}
+
+=== <nowiki>execute([options])</nowiki> ===
+Performs the trigger creation operation.
+
+<code>options.createTriggerIfNotExists</code> (alias <code>ifNotExists</code>) and <code>options.useTransaction</code> can override the same options specified in [[JSQL/createTrigger#options-optional|createTrigger]] and <code>cls.DefaultOptions</code>.
+
+This function will return <code>true</code> if the trigger is created successfully. If <code>options.createTriggerIfNotExists</code> is <code>true</code> and the table already exists, this function will return <code>false</code> and take no action. If <code>options.createTriggerIfNotExists</code> is <code>false</code> and the trigger already exists, this function will throw an error.
