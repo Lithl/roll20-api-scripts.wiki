@@ -2,6 +2,8 @@
 
 Builds an expression to use in functions such as [[JSQL/update#whereexpr|where]] and [[JSQL/delete#limitlimit|limit]].
 
+Note that instead of <code>jsql.expr()</code> or <code>$.expr()</code>, you also have the option of calling this function with <code>$()</code>.
+
 == Parameters ==
 === expr ===
 If provided, this will be used as the operand to an [[JSQL/expr#identity|Identity]] operation.
