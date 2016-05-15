@@ -159,7 +159,7 @@ Changes the autoincrement status of a field in the table to be altered.
 |}
 
 === <nowiki>resetFieldIndex(field[, index[, options]])</nowiki> ===
-Sets the next value of an autoincrement field in the table to be altered. Note that this will not accomplish anything if the field is not an autoincrement field, and [[#executeoptions|execute]] will throw an error if the field is not numeric.
+Sets the next value of an autoincrement field in the table to be altered. Note that this will not accomplish anything if the field is not an autoincrement field, and [[JSQL/alterTable#executeoptions|execute]] will throw an error if the field is not numeric.
 
 This alteration can potentially cause duplicate row ids, and so it is not recommended for tables which contain records.
 
@@ -183,11 +183,11 @@ This alteration can potentially cause duplicate row ids, and so it is not recomm
 | options
 | Object
 | Yes
-| If <code>index</code> is not a number, <code>options.autoincrementStartValue</code> will be used instead. Specifying a value here overrides the value specified in [[#options-optional|alterTable]], which itself overrides <code>cls.DefaultOptions</code>.
+| If <code>index</code> is not a number, <code>options.autoincrementStartValue</code> will be used instead. Specifying a value here overrides the value specified in [[JSQL/alterTable#options-optional|alterTable]], which itself overrides <code>cls.DefaultOptions</code>.
 |}
 
 === <nowiki>changeFieldType(field, typeHandler[, options])</nowiki> ===
-Changes the type of a column in the table to alter. If any records in the table have a value other than <code>null</code> for the column being changed, [[#executeoptions|execute]] will throw an error.
+Changes the type of a column in the table to alter. If any records in the table have a value other than <code>null</code> for the column being changed, [[JSQL/alterTable#executeoptions|execute]] will throw an error.
 
 {|
 |-
@@ -215,6 +215,6 @@ Changes the type of a column in the table to alter. If any records in the table 
 === <nowiki>execute([options])</nowiki> ===
 Performs the table alteration operation.
 
-<code>options.useTransaction</code> can override the same option in [[#options-optional|alterTable]] and <code>cls.DefaultOptions</code>.
+<code>options.useTransaction</code> can override the same option in [[JSQL/alterTable#options-optional|alterTable]] and <code>cls.DefaultOptions</code>.
 
 This function will return <code>true</code> in all non-exceptional cases.
