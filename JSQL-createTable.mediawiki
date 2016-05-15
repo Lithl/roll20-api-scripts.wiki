@@ -97,6 +97,6 @@ None of the fields specified with this function will be autoincrement.
 === execute(<nowiki>[options]</nowiki>) ===
 Performs the table creation operation.
 
-<code>options.createTableIfNotExists</code> (alias <code>ifNotExists</code>) and <code>options.useTransaction</code> can override the same options specified in [[JSQL/createTable#Parameters|createTable]] and <code>cls.DefaultOptions</code>.
+<code>options.createTableIfNotExists</code> (alias <code>ifNotExists</code>) and <code>options.useTransaction</code> can override the same options specified in [[JSQL/createTable#options-optional|createTable]] and <code>cls.DefaultOptions</code>.
 
 This function will return <code>true</code> if the table is created successfully. If <code>options.createTableIfNotExists</code> is <code>true</code> and the table already exists, this function will return <code>false</code> and take no action. If <code>options.createTableIfNotExists</code> is <code>false</code> and the table already exists, this function will throw an error.
