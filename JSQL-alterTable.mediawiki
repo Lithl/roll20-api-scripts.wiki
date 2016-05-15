@@ -10,6 +10,8 @@ If the name contains a space, everything after the last space will be ignored.
 
 If the name contains a period, everything before the last period (which is also before the last space) will be used to choose the schema to store the table in. If the name does not contain a period, the default schema will be used.
 
+The name "triggers" is reserved, and may not be used for the table.
+
 === options ''(optional)'' ===
 ''See [[JSQL/options|options]] for additional information.''
 
