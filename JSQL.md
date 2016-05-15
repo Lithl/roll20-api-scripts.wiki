@@ -11,7 +11,7 @@ JSQL creates the following objects in the global scope:
 ## The `jsql` Object
 ### Functions
 #### createTable(tableName[, options])
-_See [[JSQL/createTable|createTable]] for more detailed information._
+_See [[createTable|JSQL/createTable]] for more detailed information._
 
 Creates a new table in the database named `tableName`. You may include a schema in the name (eg, `schema.table`); if you do not, the table will be stored in the "default" schema.
 
