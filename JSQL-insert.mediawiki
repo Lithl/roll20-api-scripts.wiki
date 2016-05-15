@@ -166,7 +166,7 @@ Bad:
 === <nowiki>execute([options])</nowiki> ===
 Performs the insert operation.
 
-<code>options.useTransaction</code> can override the same option specified in [[JSQL/createTable#options-optional|createTable]] and <code>cls.DefaultOptions</code>.
+<code>options.useTransaction</code> can override the same option specified in [[JSQL/insert#options-optional|createTable]] and <code>cls.DefaultOptions</code>.
 
 If the number of fields and the number of values specified by various calls to <code>field</code>, <code>value</code>, <code>fields</code>, and <code>values</code> are not the same, this function will throw an error. The same is true if there are any fields specified by <code>field</code> or <code>fields</code> which are not fields in the table.
 
