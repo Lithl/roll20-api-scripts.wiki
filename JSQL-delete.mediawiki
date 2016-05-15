@@ -50,7 +50,7 @@ Creates a condition to limit what records are deleted. See [[JSQL/expr|expr]] fo
 |}
 
 === <nowiki>orderBy(field[, descending])</nowiki> ===
-Add a sort to the result set to be deleted from. The is only useful if [[JSQL/delete#limitlimit|limit]] or [[JSQL/delete#offsetoffset|offset]] are also being used.
+Add a sort to the result set to be deleted from. This is only useful if [[JSQL/delete#limitlimit|limit]] or [[JSQL/delete#offsetoffset|offset]] are also being used.
 
 {|
 |-
