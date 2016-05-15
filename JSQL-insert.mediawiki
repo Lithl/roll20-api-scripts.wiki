@@ -149,7 +149,18 @@ Creates zero or more records to insert into the table by selecting from a table 
 | qb
 | cls.Select
 | No
-| This function may only be called once for a given insert. Do not call <code>execute</code> on the select being passed to this function. For example: <code>jsql.insert('my_table').sub(jsql.select('your_table').where(ex)).execute()</code>, not <code>jsql.insert('my_table').sub(jsql.select('your_table').where(ex).execute()).execute()</code>
+| This function may only be called once for a given insert. Do not call <code>execute</code> on the select being passed to this function. For example, good:
+ jsql.insert('my_table')
+     .sub(jsql.select('your_table')
+              .where(ex))
+     .execute()
+
+Bad:
+ jsql.insert('my_table')
+     .sub(jsql.select('your_table')
+              .where(ex)
+              .execute())
+     .execute()</code>
 |}
 
 === <nowiki>execute([options])</nowiki> ===
