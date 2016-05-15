@@ -1,16 +1,16 @@
 [[JSQL]]
 * [[JSQL/options|options]]
 * [[JSQL/examples|examples]]
-* Table Functions:
+* Table Functions
 ** [[JSQL/createTable|createTable]]
 ** [[JSQL/alterTable|alterTable]]
 ** [[JSQL/dropTable|dropTable]]
-* CRUD Functions:
+* CRUD Functions
 ** [[JSQL/insert|insert]]
 ** [[JSQL/select|select]]
 ** [[JSQL/update|update]]
 ** [[JSQL/delete|delete]]
-* Meta Functions:
+* Meta Functions
 ** [[JSQL/expr|expr]]
 ** [[JSQL/transaction|transaction]]
 ** [[JSQL/createTrigger|createTrigger]]
