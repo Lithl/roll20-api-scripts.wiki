@@ -20,6 +20,13 @@ Clears the queue of queries to perform in the transaction, and opens the transac
 === addAction(action) ===
 Adds an action to the transaction queue. '''This is not necessary for client code use,''' as passing the transaction as the value of <code>options.useTransaction</code> to your various query methods (or setting it in <code>cls.DefaultOptions</code>) will accomplish this already.
 
+''That said,'' you can chain <code>Transaction</code> functions together until you call <code>commit</code>, so you could potentially write code in a manner such as:
+
+ jsql.transaction()
+     .addAction(jsql.insert('table1').sub(jsql.select('table2')...))
+     .addAction(jsql.delete('table2')...)
+     .commit();
+
 === <nowiki>commit([options])</nowiki> ===
 Perform each JSQL query in the transaction queue in order. <code>options</code> can override the same options specified in [[JSQL/transaction#options-optional|transaction]] and <code>cls.DefaultOptions</code>. The options will be passed to the <code>execute</code> function of each query in the queue.
 
