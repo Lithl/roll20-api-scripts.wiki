@@ -50,6 +50,6 @@ None of the fields specified with this function will be autoincrement.
 ### execute([options])
 Performs the table creation operation.
 
-`options.createTableIfNotExists` or `options.ifNotExists` and `options.useTransaction` can override the same options specified in `createTable` and `cls.DefaultOptions.createTableIfNotExists`.
+`options.createTableIfNotExists` (alias `ifNotExists`) and `options.useTransaction` can override the same options specified in `createTable` and `cls.DefaultOptions`.
 
 This function will return `true` if the table is created successfully. If `options.createTableIfNotExists` is `true` and the table already exists, this function will return `false`. If `options.createTableIfNotExists` is `false` and the table already exists, this function will throw an error.
