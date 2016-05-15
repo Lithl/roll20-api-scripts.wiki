@@ -36,7 +36,7 @@ Options for modifying the behavior of the <code>dropTable</code> query.
 |}
 
 == Returns ==
-The <code>dropTable</code> function returns a <code>CreateTable</code> object, which is a subclass of <code>cls.QueryBuilder</code>. However, there is nothing to the building of a <code>dropTable</code> query beyond the table name, so only one function is available:
+The <code>dropTable</code> function returns a <code>DropTable</code> object, which is a subclass of <code>cls.QueryBuilder</code>. However, there is nothing to the building of a <code>dropTable</code> query beyond the table name, so only one function is available:
 
 === <nowiki>execute([options])</nowiki> ===
 Performs the table deletion operation.
