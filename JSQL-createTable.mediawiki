@@ -76,7 +76,7 @@ If a table contains any autoincrement columns, the first such column will be use
 * <code>autoincrementStartValue</code>: (default: 1) the value to use for this column in the first record inserted.
 |}
 
-=== fields(<nowiki>fields[, options]</nowiki>) ===
+=== <nowiki>fields(fields[, options])</nowiki> ===
 Adds multiple columns (in an arbitrary order) to the table that will be created.
 
 {|
@@ -94,7 +94,7 @@ Adds multiple columns (in an arbitrary order) to the table that will be created.
 None of the fields specified with this function will be autoincrement.
 |}
 
-=== execute(<nowiki>[options]</nowiki>) ===
+=== <nowiki>execute([options])</nowiki> ===
 Performs the table creation operation.
 
 <code>options.createTableIfNotExists</code> (alias <code>ifNotExists</code>) and <code>options.useTransaction</code> can override the same options specified in [[JSQL/createTable#options-optional|createTable]] and <code>cls.DefaultOptions</code>.
