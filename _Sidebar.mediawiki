@@ -1,5 +1,6 @@
 [[JSQL]]
 * [[JSQL/options|options]]
+* [[JSQL/examples|examples]]
 * Table Functions:
 ** [[JSQL/createTable|createTable]]
 ** [[JSQL/alterTable|alterTable]]
