@@ -1,0 +1,110 @@
+ delete(tableName[, options])
+
+JSQL query used to delete a record in the database.
+
+== Parameters ==
+=== tableName ===
+The name of the table to delete from. <code>delete</code> will throw an error if <code>tableName</code> is an empty string or ends with a period.
+
+If the name contains a space, everything after the last space will be ignored.
+
+If the name contains a period, everything before the last period (which is also before the last space) will be used to choose the schema to store the table in. If the name does not contain a period, the default schema will be used.
+
+The name "triggers" is reserved, and may not be used for the table.
+
+=== options ''(optional)'' ===
+''See [[JSQL/options|options]] for additional information.''
+
+Options for modifying the behavior of the <code>update</code> query.
+{|
+|-
+! Property
+! Default
+! Explanation
+|-
+| useTransaction
+| null
+| If set to a <code>Transaction</code> object, executing the query will add the query to the transaction's queue instead of actually executing it.
+|}
+
+== Returns ==
+The <code>delete</code> function returns a <code>Delete</code> object, which is a subclass of <code>cls.QueryBuilder</code>. This object has the following functions you can use to build your query:
+
+=== where(...expr) ===
+Creates a condition to limit what records are deleted. See [[JSQL/expr|expr]] for more information.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| expr
+| ''varies'' args
+| No
+| At least one argument must be supplied. For each argument:
+* If it is an instance of <code>cls.Expression</code>, that expression will be used.
+* If it is a String, it will be parsed into an Expression
+* Otherwise, it will be the operand to an <code>Identity</code> Expression
+|}
+
+=== <nowiki>orderBy(field[, descending])</nowiki> ===
+Add a sort to the result set to be deleted from. The is only useful if [[JSQL/delete#limitlimit|limit]] or [[JSQL/delete#offsetoffset|offset]] are also being used.
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| field
+| String
+| No
+| Must be non-empty
+|-
+| descending
+| Boolean
+| Yes
+| <code>true</code> if the result set should be sorted in descending order (4, 3, 2, 1) instead of the default ascending order (1, 2, 3, 4)
+|}
+
+=== limit(limit) ===
+Limit the number of results in the result set to be deleted from. A result set of [1, 2, 3, 4, 5] with a limit of 2 will delete [1, 2].
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| limit
+| Number or cls.Expression
+| No
+| If this function is called multiple times, that last call will overwrite the previous ones
+|}
+
+=== offset(offset) ===
+Skip some of the first results in the result set to be deleted from. A result set of [1, 2, 3, 4, 5] with offset 2 will delete [3, 4, 5].
+
+{|
+|-
+! Parameter
+! Type
+! Optional
+! Remarks
+|-
+| offset
+| Number or cls.Expression
+| No
+| If this function is called multiple times, that last call will overwrite the previous ones
+|}
+
+=== <nowiki>execute([options])</nowiki> ===
+Performs the delete operation.
+
+<code>options.useTransaction</code> can override the same option specified in [[JSQL/delete#options-optional|delete]] and <code>cls.DefaultOptions</code>.
+
+This function will return the number of records deleted.
