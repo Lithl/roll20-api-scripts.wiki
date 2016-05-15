@@ -1,4 +1,4 @@
-[[JSQL]]
+[[JSQL]] :: [[options|JSQL/options]]
 
 Table Functions:
 * [[createTable|JSQL/createTable]]
