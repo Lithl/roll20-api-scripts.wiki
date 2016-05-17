@@ -52,3 +52,20 @@ There really isn't one. However, because of the way JSQL works, all of the table
  records[i].rowid // Number or String
  records[i].data // Array of any
  records[i].data.length === columns.length
+
+=== options.triggerParamsAsObjects ===
+If set to <code>true</code> the parameters passed to trigger callback functions should be arrays of objects, with column names as keys. If set to <code>false</code>, the parameters passed to trigger callback functions should be arrays of arrays, with values in the order of the table column fields.
+
+Currently, this option is being ignored, and is always treated as <code>false</code>
+
+==== Workaround ====
+In your callback function, you can map the arrays to objects yourself. This requires accessing the table's field data:
+
+ function myTriggerCallback(newRows) {
+     var fields = state.bshields.jsql.db.schemas[mySchema][myTable].fields,
+         objRows = _.map(newRows, (r) => _.reduce(r, (m, v, i) => (m[fields[i].name] = v,m), {}));
+     // do stuff with objRows
+     _.each(objRows, (r, i) => {
+         newRows[i] = _.map(fields, (f) => r[f.name]);
+     });
+ }
