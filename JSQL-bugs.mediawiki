@@ -1,0 +1,54 @@
+The '''JSQL''' API Script is a work in progress. As such, it contains bugs, and not all intended features have been implemented yet. This page lists those features, and bugs which are known. If workarounds are available, they will be listed here.
+
+== Known Bugs ==
+''This section updated as of JSQL version 0.6 on 5/16/2016 at 8:00pm CST.''
+
+There are no known bugs at this time. However, there may very well be bugs that are not known. Please report any bugs you find!
+
+== Missing Features ==
+=== where(...expr[String]) ===
+''This section updated as of JSQL version 0.6 on 5/16/2016 at 8:00pm CST.''
+
+The <code>where</code> clause of [[JSQL/select|select]], [[JSQL/update|update]], and [[JSQL/delete|delete]] can accept any number of arguments. Each argument which is an instance of <code>cls.Expression</code> is simply added to a list of conditions. Non-String, non-Expression arguments are used as the operand of an [[JSQL/expr#identityexpr|Identity]] Expression. String arguments are ''supposed'' to be parsed into an Expression object, but the parsing logic is not yet implemented.At the moment, passing a plain String as a parameter to <code>where</code> will result in an undefined condition, which will crash the script upon execution of the query.
+
+==== Workaround ====
+Do not pass any String parameters to <code>where</code>. Building an Expression is not difficult; pass that instead. If you want to pass a literal String as a parameter, wrap it in an Identity Expression, like so:
+
+ jsql.expr().identity(myStr)
+ jsql.expr(myStr)
+ $.expr().identity(myStr)
+ $.expr(myStr)
+ $().identity(myStr)
+ $(myStr)
+ $$.identity(myStr)
+
+=== sub(qb) ===
+''This section updated as of JSQL 0.6 on 5/16/2016 at 8:00pm CST.''
+
+When executing an [[JSQL/insert|insert]] query, a subquery call made as part of that query will not be processed. Additionally, because subqueries have higher-priority than specifying fields and values directly, if the query used the <code>sub</code> function in addition to fields and/or values, the other values will not be set at all. In other words, including <code>sub</code> in an insert query will cause the query to insert nothing.
+
+==== Workaround ====
+Because <code>sub</code> is simply a means to quickly insert values already in the database into a table, you can avoid this problem by building an insert query normally, possibly in a loop if you need to insert multiple records.
+
+=== select([options]) ===
+''This section updated as of JSQL 0.6 on 5/16/2016 at 8:00pm CST.''
+
+<code>cls.Select.execute</code> has not been implemented at all. Despite being the one that will most likely be used more than any other in the final version, select is ''the'' most complicated query in SQL, and as such it was left for last. Testing on other queries could be done by direct database manipulation, and select was not necessary to write them.
+
+==== Workaround ====
+There really isn't one. However, because of the way JSQL works, all of the tables and schemas are directly accessible from the <code>state</code> variable.
+
+ var database = state.bshields.jsql.db, // Object
+     schema = database.schemas[mySchemaName], // Object
+     table = schema[myTableName], // Object
+     columns = table.fields, // Array of Objects
+     records = table.rows; // Array of Objects
+
+ columns[i].name // String
+ columns[i].autoincrement // Boolean
+ columns[i].index // Number
+ columns[i].type // String consistent with Function.prototype.toString return value
+
+ records[i].rowid // Number or String
+ records[i].data // Array of any
+ records[i].data.length === columns.length
