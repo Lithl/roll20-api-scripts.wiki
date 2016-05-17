@@ -54,6 +54,8 @@ There really isn't one. However, because of the way JSQL works, all of the table
  records[i].data.length === columns.length
 
 === options.triggerParamsAsObjects ===
+''This section updated as of JSQL version 0.6 on 5/16/2016 at 8:00pm CST.''
+
 If set to <code>true</code> the parameters passed to trigger callback functions should be arrays of objects, with column names as keys. If set to <code>false</code>, the parameters passed to trigger callback functions should be arrays of arrays, with values in the order of the table column fields.
 
 Currently, this option is being ignored, and is always treated as <code>false</code>
