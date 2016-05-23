@@ -219,6 +219,11 @@ You can call '''any''' of the functions available to <code>jsql</code> as functi
  $.expr().equals('name', 'Brian');
  $().equals('name', 'Brian');
 
+ // also equivalent
+ jsql.expr('name').equals('Brian');
+ $.expr('name').equals('Brian');
+ $('name').equals('Brian');
+
 == The $$ Object ==
 Reducing keystrokes for writing expressions by another hair, you can use <code>$$</code> as a shortcut to creating a new <code>Expression</code> object. <code>$$</code> has a function for each of the <code>Expression</code> builder functions. For example:
 
