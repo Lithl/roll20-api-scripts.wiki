@@ -1,9 +1,9 @@
 The '''JSQL''' API Script is a work in progress. As such, it contains bugs, and not all intended features have been implemented yet. This page lists those features, and bugs which are known. If workarounds are available, they will be listed here.
 
 == Known Bugs ==
-''This section updated as of JSQL version 0.6 on 5/16/2016 at 8:00pm CST.''
+''This section updated as of JSQL version 0.6 on 5/23/2016 at 10:00am CST.''
 
-There are no known bugs at this time. However, there may very well be bugs that are not known. Please report any bugs you find!
+* There are a number of places where Expressions should operate successfully, and do not. Expressions are only reliable in where clauses at this time.
 
 == Missing Features ==
 === where(...expr[String]) ===
@@ -31,9 +31,11 @@ When executing an [[JSQL/insert|insert]] query, a subquery call made as part of 
 Because <code>sub</code> is simply a means to quickly insert values already in the database into a table, you can avoid this problem by building an insert query normally, possibly in a loop if you need to insert multiple records.
 
 === select([options]) ===
-''This section updated as of JSQL 0.6 on 5/16/2016 at 8:00pm CST.''
+''This section updated as of JSQL 0.6 on 5/23/2016 at 10:00am CST.''
 
-<code>cls.Select.execute</code> has not been implemented at all. Despite being the one that will most likely be used more than any other in the final version, select is ''the'' most complicated query in SQL, and as such it was left for last. Testing on other queries could be done by direct database manipulation, and select was not necessary to write them.
+<code>cls.Select.execute</code> is only implemented trivially. Despite being the one that will most likely be used more than any other in the final version, select is ''the'' most complicated query in SQL, and as such it was left for last. Testing on other queries could be done by direct database manipulation, and select was not necessary to write them.
+
+All select queries operate on all fields of the table (<code>SELECT * FROM...</code>), and can only select from one table (implicit inner joins in the form <code>SELECT ... FROM tabl1, table2</code> are ignored). Subqueries, joins, and GroupBy clauses will not be processed.
 
 ==== Workaround ====
 There really isn't one. However, because of the way JSQL works, all of the tables and schemas are directly accessible from the <code>state</code> variable.
