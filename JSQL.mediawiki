@@ -134,7 +134,10 @@ Creates a trigger that will fire before, instead of, or after an insert, update,
 
 <code>execute</code> will return <code>true</code> if the trigger was created, or <code>false</code> if it was not.
 
- jsql.createTrigger('my_trigger', 'my_table').beforeDelete().execute();
+ jsql.createTrigger('my_trigger', 'my_table')
+     .beforeDelete()
+     .function(myTriggerFunction)
+     .execute();
 
 ==== <nowiki>dropTrigger(triggerName[, options])</nowiki> ====
 ''See [[JSQL/dropTrigger|dropTrigger]] for more detailed information.''
@@ -180,7 +183,7 @@ Stores a reference to the <code>cls</code> object, which contains a number of cl
 | This will generate a UUID string. The database uses this to uniquely identify records if they do not contain an autoincrement column, but unique IDs can be useful for a variety of purposes. This is also useful if you want to have a string column which contains UUIDs, or if you want to use <code>cls.registerTypeHandler</code> to create a UUID type recognized by the database.
 |-
 | evaluate(expr, tables)
-| Evaluates an <code>Expression</code> object. <code>tables</code> must be a function which accepts a parameter in the form of <code>schema.table</code> and returns a table object. However, if no part of the expression references any table columns, you can simply return a dummy table: <code>cls.evaluate(expression, () => { fields: [], rows: [] })</code>
+| Evaluates an <code>Expression</code> object. <code>tables</code> must be a function which accepts a parameter in the form of <code>schema.table</code> and returns a table object. However, if no part of the expression references any table columns, you can simply return a dummy table: <code>cls.evaluate(expression, () => ({ fields: [], rows: [] }))</code>
 |-
 | <nowiki>deepCopy(source[, maxDepth])</nowiki>
 | Creates a deep copy of an object. If <code>maxDepth</code> is not specified, it will be 256.
