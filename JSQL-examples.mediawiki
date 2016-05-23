@@ -1,1 +1,69 @@
 The following is a collection of example code utilizing JSQL. This is not meant to be an exhaustive display of all possibilities with this library. Please review the documentation of the various functions in order to get a complete picture of the library's capabilities.
+
+== Create Table ==
+ var tableWasCreated = $.createTable('example')
+                        .field('identity', Number)
+                        .field('name', String)
+                        .execute();
+
+== Alter Table ==
+ $.alterTable('example')
+  .rename('my_table')
+  .field('join_date', Date)
+  .renameField('identity', 'id')
+  .incrementField('id', true)
+  .execute();
+
+== Drop Table ==
+ var tableWasDropped = $.dropTable('my_table').execute();
+
+== Insert ==
+ $.insert('my_table')
+  .fields({
+      name: 'Brian',
+      join_date: Date.now()
+  }).execute();
+
+== Update ==
+ var numRecordsUpdated = $.update('my_table')
+                          .field('name', 'Brian Shields')
+                          .where($('name').equals('Brian'))
+                          .execute();
+
+== Delete ==
+ var numRecordsDeleted = $.delete('my_table')
+                          .where($('id').modulus(2).equals(0))
+                          .orderBy('join_date')
+                          .orderBy('name')
+                          .limit(5)
+                          .offset(3)
+                          .execute();
+
+== Select ==
+ var resultSet = $.select()
+                  .from('my_table')
+                  .where($('name').equals('Brian'))
+                  .execute();
+
+== Create Trigger ==
+ $.createTrigger('insert_log', 'my_table')
+  .beforeInsert()
+  .function((newRows) => { log(`Inserting: ${JSON.stringify(newRows)}`); })
+  .execute();
+
+== Drop Trigger ==
+ $.dropTrigger('insert_log').execute();
+
+== Transaction ==
+ var myTransaction = $.transaction(),
+     exprFrom = $('id').equals(1284).and($('amount').greaterThanEquals(1000)),
+     exprTo = $('id').equals(348972);
+ $.cls.DefaultOptions.useTransaction = myTransaction;
+ var fromAmount = $.select().from('accounts').where(exprFrom).execute(),
+     toAmount = $.select().from('accounts').where(exprTo).execute();
+ if (fromAmount.length === 1) { 
+     $.update('accounts').field('amount', fromAmount[0].amount - 1000).where(exprFrom).execute();
+     $.update('accounts').field('amount', toAmount[0].amount + 1000).where(exprTo).execute();
+     myTransaction.commit();
+ }
+ $.cls.DefaultOptions.useTransaction = null;
