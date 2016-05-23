@@ -1,0 +1,1 @@
+The following is a collection of example code utilizing JSQL. This is not meant to be an exhaustive display of all possibilities with this library. Please review the documentation of the various functions in order to get a complete picture of the library's capabilities.
